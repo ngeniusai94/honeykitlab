@@ -1,0 +1,74 @@
+:root {
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  color: #202b25;
+  background: #fafbf9;
+  font-synthesis: none;
+  line-height: 1.78;
+  --muted: #526258;
+  --accent: #215c42;
+  --line: #dce5db;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { color: #102d21; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* 세 페이지에서 같은 본문 폭을 사용하고, 좁은 화면에는 좌우 여백을 남깁니다. */
+.shell { width: min(100% - 40px, 780px); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.header-inner { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.header-inner a { text-decoration: none; }
+.header-inner nav a { font-size: .875rem; font-weight: 650; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #202b25; font-weight: 750; }
+/* 로고는 색상과 둥근 사각형 두 개로 꿀단지 몸통과 뚜껑을 그립니다. */
+.mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 12px; background: #fff0c9; }
+.honey-jar { position: relative; width: 18px; height: 15px; margin-top: 3px; border: 2px solid #744416; border-radius: 5px 5px 7px 7px; background: #f5b64b; }
+.honey-jar::before { content: ""; position: absolute; top: -5px; left: 1px; right: 1px; height: 3px; border-radius: 2px; background: #744416; }
+.honey-jar::after { content: ""; position: absolute; top: 3px; left: 2px; right: 2px; height: 4px; border-radius: 2px; background: #fff0c9; }
+.article { padding-block: clamp(35px, 8vw, 88px) 48px; overflow-wrap: anywhere; }
+.article-header { margin-bottom: 24px; }
+h1, h2 { line-height: 1.35; letter-spacing: -.04em; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.05rem); }
+h2 { font-size: clamp(1.16rem, 4vw, 1.42rem); margin: 0 0 14px; }
+h2 span { color: var(--accent); }
+p { margin: 0 0 14px; }
+.date { margin: 10px 0 0; }
+.date, .footer, .data-list dd span { color: var(--muted); }
+.draft, .pending { color: #634824; }
+.draft { border-left: 3px solid #bc8a49; padding: 10px 14px; background: #fff6e7; font-size: .9rem; margin-bottom: 24px; }
+.intro { margin-bottom: 26px; }
+.contents { padding: 21px 25px; border: 1px solid var(--line); border-radius: 13px; background: #f0f5ef; }
+.contents h2 { font-size: 1rem; }
+.contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; margin: 0; font-size: .94rem; }
+ol { padding-inline-start: 1.4rem; }
+li + li { margin-top: 4px; }
+.contents li { margin: 0; padding-block: 3px; }
+section { margin-top: 33px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+.data-list, .contact { margin: 0 0 15px; }
+.data-list > div, .contact > div { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+dt { font-weight: 700; }
+dd { margin: 0; }
+.action { display: inline-block; padding: 7px 13px; border-radius: 7px; background: #e5f0e5; font-weight: 650; }
+.footer { border-top: 1px solid var(--line); padding-block: 21px 32px; display: flex; justify-content: space-between; gap: 15px; font-size: .88rem; }
+.skip { position: absolute; top: 6px; left: 6px; padding: 8px 12px; background: #fff; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+/* 작은 화면에서는 목차와 정의 목록을 한 열로 읽을 수 있게 배치합니다. */
+@media (max-width: 560px) {
+  .contents ol, .data-list > div, .contact > div { grid-template-columns: 1fr; gap: 2px; }
+  .header-inner { min-height: 60px; }
+}
+@media print {
+  .site-header, .contents, .footer, .skip { display: none; }
+  .article { width: 100%; padding: 0; }
+  h2 { break-after: avoid; }
+}
+
+/* 공통 메뉴는 화면이 좁으면 링크를 줄바꿈해서 가로 스크롤을 피합니다. */
+.header-inner nav, .footer nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
+.header-inner nav a[aria-current="page"] { text-decoration: underline; }
+.brand { flex-shrink: 0; }
+
+/* 앱 선택 링크는 주소로 이동하며, 현재 앱은 색과 밑줄로 구분합니다. */
+.policy-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.policy-tabs a { display: block; padding: 8px 13px; border-bottom: 2px solid transparent; color: var(--muted); }
+.policy-tabs a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 700; }
